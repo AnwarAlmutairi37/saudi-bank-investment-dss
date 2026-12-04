@@ -14,7 +14,13 @@ st.set_page_config(page_title="Saudi Bank DSS", page_icon="🏦", layout="wide")
 st.markdown("""
 <style>
 .block-container{max-width:1200px;padding-top:2rem;padding-bottom:4rem}
-[data-testid="stSidebar"]{background:#f4f7f4}[data-testid="stMetricValue"]{color:#1d5a49}
+[data-testid="stSidebar"]{background:#eef2ef;border-right:1px solid #e1e7e2}[data-testid="stMetricValue"]{color:#1d5a49}
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h2{font-size:1.35rem;margin-bottom:.1rem;color:#183b30}
+[data-testid="stSidebar"] [role="radiogroup"]{gap:.28rem}
+[data-testid="stSidebar"] [role="radio"]{border-radius:12px;padding:.7rem .8rem!important;transition:.2s;font-size:.94rem}
+[data-testid="stSidebar"] [role="radio"]:hover{background:#e1e8e2}
+[data-testid="stSidebar"] [role="radio"][aria-checked="true"]{background:#dce5de;color:#183b30;font-weight:700}
+[data-testid="stSidebar"] [role="radio"]>div:first-child{display:none}
 .hero{background:linear-gradient(135deg,#123d32,#2e6b58);color:white;border-radius:24px;padding:2.4rem 2.7rem;margin-bottom:1.4rem;box-shadow:0 12px 30px #163e3022}
 .hero h1{font-size:2.5rem;margin:0}.hero p{font-size:1.05rem;opacity:.88;margin:.55rem 0 1.2rem}.eyebrow{letter-spacing:.12em;text-transform:uppercase;font-size:.75rem;color:#bd9b58;font-weight:700}
 .card{background:#fff;border:1px solid #e5ebe6;border-radius:18px;padding:1.25rem 1.45rem;margin:.75rem 0;box-shadow:0 5px 18px #183b2b0a}.section{background:#f7f9f6;border:1px solid #e4ebe4;border-radius:20px;padding:1.3rem 1.5rem;margin:1rem 0}.pill{display:inline-block;background:#e7f1eb;color:#28604e;border-radius:8px;padding:.25rem .55rem;font-size:.78rem;font-weight:700}.muted{color:#69756e}.step{display:flex;gap:1rem;align-items:flex-start;padding:.8rem 0;border-bottom:1px solid #e7ece8}.num{background:#205846;color:white;border-radius:50%;min-width:2rem;height:2rem;text-align:center;padding-top:.35rem;font-weight:700}.gold{color:#9b7b38}
@@ -49,8 +55,20 @@ def get_ahp():
     return st.session_state.ahp
 
 with st.sidebar:
-    st.markdown("## 🏦 Saudi Bank DSS"); st.caption("Personalized investment decision support")
-    page=st.radio("Navigation",["Home","Bank Data","Investor Preferences","Investment Ranking","Risk & Dominance","Utility Analysis","Sensitivity Analysis","Methodology"],label_visibility="collapsed")
+    st.markdown("## ◈  Saudi Bank DSS")
+    st.caption("Personalized investment decision support")
+    nav = {
+        "⌂   Home":"Home",
+        "▣   Bank Data":"Bank Data",
+        "◉   Investor Preferences":"Investor Preferences",
+        "↗   Investment Ranking":"Investment Ranking",
+        "◌   Risk & Dominance":"Risk & Dominance",
+        "▤   Utility Analysis":"Utility Analysis",
+        "⌁   Sensitivity Analysis":"Sensitivity Analysis",
+        "◎   Methodology":"Methodology",
+    }
+    selected = st.radio("Navigation", list(nav), label_visibility="collapsed")
+    page = nav[selected]
     st.divider(); st.caption("ISE 447 academic project")
 
 if page=="Home":
